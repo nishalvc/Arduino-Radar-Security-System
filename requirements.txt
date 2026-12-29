@@ -1,0 +1,7 @@
+# Python dependencies for Ultrasonic Radar System
+pyserial>=3.5
+matplotlib>=3.8.0
+numpy>=1.26.0
+
+# Embedded build tool (optional if installed as standalone/VS Code extension)
+platformio>=6.1.16
