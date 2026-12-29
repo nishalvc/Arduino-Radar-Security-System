@@ -8,6 +8,18 @@ The Radar Security Detection System is an embedded systems project designed to d
 
 A servo motor rotates the ultrasonic sensor across a defined scanning range. Distance measurements are transmitted to a computer through serial communication, where Python and Matplotlib visualize the detected objects in a real-time radar interface.
 
+## 📸 Project Demonstration
+
+### Hardware Setup
+
+![Hardware Setup](Images/hardware_setup.png)
+
+### Radar Monitoring Interface
+
+![Radar Display](Images/radar_display.png)
+
+*Note: The displayed radar screenshot demonstrates the software's simulated mode.*
+
 ## 🎯 Project Objectives
 
 - Develop an automated radar scanning system.
