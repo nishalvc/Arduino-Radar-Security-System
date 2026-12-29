@@ -20,6 +20,12 @@ A servo motor rotates the ultrasonic sensor across a defined scanning range. Dis
 
 *Note: The displayed radar screenshot demonstrates the software's simulated mode.*
 
+## 🔌 Circuit Diagram
+
+The following diagram illustrates the hardware connections between the Arduino Uno, HC-SR04 ultrasonic sensor and SG90 servo motor.
+
+![Arduino Radar Circuit Diagram](Images/circuit_diagram.png)
+
 ## 🎯 Project Objectives
 
 - Develop an automated radar scanning system.
