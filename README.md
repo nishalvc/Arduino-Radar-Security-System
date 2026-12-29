@@ -1,231 +1,167 @@
-# ESP8266 Ultrasonic Radar Security Detection System
+# Arduino-Based Radar Security Detection System 🚨
 
-A complete hardware-software radar scanning and intrusion detection system featuring an **ESP8266 D1-compatible board**, an **HC-SR04 ultrasonic sensor**, an **SG90 servo motor**, and a live **cyber-themed semicircular PC radar display** built in Python with Matplotlib.
+A real-time ultrasonic radar security detection system developed using an ESP8266 D1-compatible microcontroller, HC-SR04 ultrasonic sensor and SG90 servo motor. The system performs automated scanning, measures object distances and displays detected objects through a Python-based radar monitoring interface.
 
----
+## 📌 Project Overview
 
-## 1. System Overview & Architecture
+The Radar Security Detection System is an embedded systems project designed to detect nearby objects and monitor their positions using ultrasonic sensing technology.
 
-```
- +------------------------+                      +--------------------------+
- |  SG90 Servo + HC-SR04  |                      |        Windows PC        |
- |  Mechanical Scanner    |                      |                          |
- |                        |                      |  [pc_radar.py]           |
- |  • Sweeps 15° - 165°   |   115200 Baud UART   |  • Polar Semicircular GUI|
- |  • Measures Distance   | -------------------> |  • Phosphor Fading Echoes|
- |  • Voltage Divider In  |  USB-to-Serial Cable |  • Security Threshold Arc|
- |  • Non-blocking State  |                      |  • Intrusion Alarm Alert |
- +------------------------+                      +--------------------------+
-```
+A servo motor rotates the ultrasonic sensor across a defined scanning range. Distance measurements are transmitted to a computer through serial communication, where Python and Matplotlib visualize the detected objects in a real-time radar interface.
 
-### Live Radar Display Interface
-![Radar Display Preview](radar_preview.png)
+## 🎯 Project Objectives
 
----
+- Develop an automated radar scanning system.
+- Detect nearby objects using ultrasonic technology.
+- Measure distances between the sensor and detected objects.
+- Visualize object positions using a real-time radar interface.
+- Generate visual security alerts when objects enter a configurable detection threshold.
+- Integrate embedded programming with Python-based monitoring.
 
-## 2. Hardware Requirements & Pinout
+## ⚙️ Hardware Components
 
-### Components
-1. **ESP8266 D1-compatible board** (Arduino Uno form-factor).
-2. **HC-SR04** Ultrasonic Distance Sensor.
-3. **SG90** 9g Micro Servo Motor.
-4. **Resistors for 5V -> 3.3V Voltage Divider**:
-   - $1 \times 1\,\text{k}\Omega$ ($R_1$)
-   - $1 \times 2\,\text{k}\Omega$ ($R_2$, or two $1\,\text{k}\Omega$ resistors in series)
-5. **External Regulated 5V DC Power Supply** (5V, $\ge 1\,\text{A}$) for the SG90 servo motor.
-6. Breadboard and jumper wires.
+| Component | Purpose |
+|---|---|
+| ESP8266 D1-compatible board | Main controller |
+| HC-SR04 Ultrasonic Sensor | Object detection and distance measurement |
+| SG90 Servo Motor | Automated sensor rotation |
+| Resistors (1kΩ and 2kΩ) | Voltage divider for ECHO signal |
+| External 5V power supply | Servo power |
+| Jumper wires | Hardware connections |
 
-### Wiring Summary
+## 💻 Software & Technologies
 
-| Module Pin | Board Pin | ESP8266 GPIO | Electrical Level |
-| :--- | :--- | :--- | :--- |
-| **HC-SR04 TRIG** | **D5** | **GPIO14** | 3.3V Out from ESP8266 |
-| **HC-SR04 ECHO** | **D6** | **GPIO12** | **3.33V In via 1kΩ/2kΩ divider** |
-| **SG90 Signal** | **D7** | **GPIO13** | 3.3V PWM from ESP8266 |
-| **Common GND** | **GND** | **GND** | Tied to ESP8266, sensor, & servo PSU |
-| **SG90 Power** | **External +5V** | — | **DO NOT power from ESP8266 3.3V** |
+- Embedded C++
+- Arduino Framework
+- Python
+- Matplotlib
+- NumPy
+- PySerial
+- PlatformIO
+- Visual Studio Code
 
-*For complete wiring diagrams, schematic visuals, and electrical proofs, refer to [WIRING.md](file:///c:/Users/mabrook/Documents/project/WIRING.md).*
+## 🏗️ System Architecture
 
----
+The system operates through three main stages:
 
-## 3. Board Profile & PlatformIO Configuration
+**1. Object Detection**
 
-ESP8266 boards in the Arduino Uno footprint exist in several revisions (such as **Wemos D1 R1**, **Wemos D1 R2**, and third-party clones). Because the exact revision is provisional until confirmed with your physical board:
+The HC-SR04 ultrasonic sensor sends ultrasonic waves and measures the returning echo to calculate object distance.
 
-The default configuration in [platformio.ini](file:///c:/Users/mabrook/Documents/project/platformio.ini) targets:
-- **`d1_r2`** (Wemos D1 R2 - default)
+**2. Automated Scanning**
 
-Alternative environments provided in [platformio.ini](file:///c:/Users/mabrook/Documents/project/platformio.ini):
-- **`d1`** (Wemos D1 R1)
-- **`d1_mini`** (Wemos D1 Mini)
-- **`esp12e`** (Generic ESP-12E module)
+The SG90 servo motor rotates the sensor between 15° and 165°, allowing the system to scan its surroundings.
 
-To build for a specific profile:
+**3. Real-Time Visualization**
+
+The ESP8266 transmits angle and distance information through serial communication. A Python application receives the data and displays detected objects on a semicircular radar interface.
+
+## 🔌 Circuit Connections
+
+| Component | Pin | ESP8266 D1 Pin |
+|---|---|---|
+| HC-SR04 | TRIG | D5 |
+| HC-SR04 | ECHO | D6 (through voltage divider) |
+| HC-SR04 | VCC | 5V |
+| HC-SR04 | GND | GND |
+| SG90 | Signal | D7 |
+| SG90 | VCC | External 5V |
+| SG90 | GND | Common GND |
+
+**Hardware Safety:**
+- Never connect the HC-SR04 5V ECHO output directly to an ESP8266 GPIO.
+- Use the 1kΩ and 2kΩ voltage divider.
+- Power the servo using a suitable external regulated 5V supply.
+- Connect all grounds together.
+
+See [WIRING.md](WIRING.md) for detailed wiring information.
+
+## 📡 Key Features
+
+- Automated 180-degree scanning range (15°–165°).
+- Ultrasonic distance measurement.
+- Multiple-sample median filtering to reduce measurement noise.
+- Real-time radar visualization.
+- Adjustable security detection threshold.
+- Visual intrusion alerts.
+- Serial communication between hardware and computer.
+- Simulated demonstration mode.
+- Automated software tests.
+
+## 🛠️ Installation & Setup
+
+### Requirements
+
+- Python 3.8 or above.
+- Visual Studio Code.
+- PlatformIO extension.
+- Compatible ESP8266 D1 board.
+- Required hardware components.
+
+### 1. Clone the Repository
+
 ```bash
-# Build default (d1_r2)
-pio run
-
-# Build for D1 R1
-pio run -e d1
-
-# Build for D1 Mini
-pio run -e d1_mini
+git clone https://github.com/nishalvc/Arduino-Radar-Security-System.git
 ```
 
----
+### 2. Open the Project
 
-## 4. Software Installation & Dependencies
+Open the downloaded project folder in Visual Studio Code.
 
-### Python PC Requirements
-Ensure Python 3.10+ is installed on your Windows machine, then install the required dependencies:
+### 3. Install Python Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
-Dependencies:
-- `pyserial`: Serial communication with the ESP8266.
-- `matplotlib`: Polar radar plotting, real-time animation, and UI widgets.
-- `numpy`: Numerical coordinate conversion and array transformations.
-- `platformio`: Command-line build and flashing tool for embedded firmware.
 
----
+### 4. Upload Firmware
 
-## 5. Building & Uploading the Firmware
+Open the project using PlatformIO and upload the firmware to the ESP8266 D1-compatible board.
 
-### Step 1: Connect Hardware
-1. Connect the ESP8266 board to the Windows PC via a USB cable.
-2. Note the COM port assigned by Windows Device Manager (e.g., `COM3`, `COM4`).
+The default PlatformIO environment is `d1_mini`. Select the appropriate environment if your board is a different supported revision.
 
-### Step 2: Build the Firmware
-Compile the project with PlatformIO:
+### 5. Run the Radar Monitoring Application
+
 ```bash
-pio run
-```
-
-### Step 3: Flash to ESP8266
-Upload the compiled binary to the connected board:
-```bash
-pio run --target upload
-```
-*(If multiple COM ports exist, specify `--upload-port COMx`)*
-
-### Step 4: Monitor Serial Output (Optional)
-Verify the boot message and telemetry in the terminal:
-```bash
-pio device monitor -b 115200
-```
-Expected boot message:
-```text
-SYS:BOOT,ESP8266 Ultrasonic Radar Security System
-SYS:PIN_TRIG=GPIO14(D5),PIN_ECHO=GPIO12(D6),PIN_SERVO=GPIO13(D7)
-RADAR:90,45.2,OK
-RADAR:91,45.1,OK
-```
-
----
-
-## 6. Launching the PC Radar Display
-
-### Live Serial Mode
-Launch the live display:
-```bash
-# Auto-detects connected COM port:
 python pc_radar.py
-
-# Or specify your port explicitly:
-python pc_radar.py --port COM3
-
-# List all available COM ports:
-python pc_radar.py --list
 ```
 
-### Automated Software Verification
-Run the test suites to verify radar state logic, threat alarms, and live GUI frame updates:
-```bash
-python test_radar.py
-python test_demo_run.py
-```
+For a simulated demonstration without hardware:
 
-### Simulated Demo Mode (No Hardware Required)
-If you wish to test the radar GUI before wiring physical hardware:
 ```bash
 python pc_radar.py --demo
 ```
-In demo mode, synthetic moving targets appear on the display, demonstrating the sweep beam, phosphor fading, alarm threshold line, and intrusion alerts.
 
-### Interactive Features & Controls:
-1. **Radar Sweep Beam**: Shows real-time angle of the servo beam.
-2. **Phosphor Persistence**: Displays past detected obstacles that gradually decay and fade over time.
-3. **Interactive Alarm Slider**: Adjust the safety threshold perimeter (10 cm – 180 cm) directly on the UI slider.
-4. **Intrusion Alarm**: When any target enters within the threshold range:
-   - Target is highlighted in high-visibility bright red with a pulsating halo.
-   - The top banner triggers a red **🚨 INTRUSION ALERT 🚨** displaying the target's exact bearing and range.
+## 🧪 Testing
 
----
-
-## 7. Serial Protocol & Telemetry Specification
-
-The ESP8266 firmware transmits telemetry packets over UART at **115200 baud, 8N1**:
-
-### Primary Data Telemetry Packet
-```
-RADAR:<angle>,<distance_cm>,<status>,<valid_count>\r\n
-```
-- `<angle>`: Integer (15 to 165 degrees).
-- `<distance_cm>`: Filtered median distance (float to 1 decimal place), or `-1.0` if invalid.
-- `<status>`:
-  - `OK`: Valid echo received within bounds ($2.0\,\text{cm} \le d \le 400.0\,\text{cm}$).
-  - `TIMEOUT`: No echo detected within 25 ms (~4.3 m max range).
-  - `OUT_OF_RANGE`: Reading was outside valid physical range ($<2.0\,\text{cm}$ or $>400.0\,\text{cm}$).
-- `<valid_count>`: Number of valid readings gathered out of 5 median samples (e.g., `5`).
-
-### Real-Time Diagnostic Stream
-```
-DIAG:A=<angle>,median=<val>,valid=<count>,raw=[<s0>;<s1>;<s2>;<s3>;<s4>]\r\n
-```
-Compares the raw acoustic pings with the sorted median value, allowing real-time noise observation.
-
-### System Control Commands (PC to ESP8266)
-The firmware listens for ASCII control commands over UART:
-- `PAUSE` or `STOP`: Temporarily pauses the servo sweep.
-- `RESUME` or `START`: Resumes continuous sweeping.
-- `PING`: Responds with `SYS:PONG`.
-- `GOTO:<angle>`: Directly moves the servo to a specified angle and holds (e.g., `GOTO:90`).
-- `MEASURE`: Triggers a 5-sample median measurement burst at the current servo position.
-
----
-
-## 8. Sensor Calibration Procedure (20 cm, 50 cm, 100 cm)
-
-An automated interactive calibration utility is built directly into the PC software:
+Run the automated tests using:
 
 ```bash
-python pc_radar.py --port COM3 --calibrate
+python -m unittest test_radar.py
 ```
 
-### Manual Calibration Procedure:
-1. Place a large, flat, rigid target (e.g. hardcover book or clipboard) perpendicular to the HC-SR04 transducers.
-2. Measure the physical distance using a tape measure at 20 cm, 50 cm, and 100 cm.
-3. Compare the raw samples (`raw=[...]`) with the reported `median`.
-4. Calculate the median error at each benchmark:
-   $$\text{Error} = \text{Measured Median} - \text{True Distance}$$
-5. **Diagnosing Residual Errors:**
-   - **Consistent proportional error (e.g. +3% across all distances):** Ambient temperature differs from $20^\circ\text{C}$. Adjust the speed of sound factor in `src/main.cpp` ($v = 331.3 + 0.6 \times T$).
-   - **Erratic short readings (< 10 cm regardless of distance):** Physical acoustic reflection from the servo horn, wiring, or mounting bracket entering the 15° beam cone, or electrical ripple from the servo motor.
-   - **Intermittent timeouts:** Poor acoustic reflectivity of the target (e.g. soft cloth, tilted angles) or insufficient 5V supply voltage to the HC-SR04 VCC pin.
+The project also includes a demo smoke test:
 
----
+```bash
+python test_demo_run.py
+```
 
-## 8. Troubleshooting & Common Pitfalls
+## 🔮 Future Improvements
 
-1. **ESP8266 Resets When Servo Moves (Brownout):**
-   - *Cause*: Servo powered from ESP8266 3.3V rail or USB power line without enough current capacity.
-   - *Fix*: Power the SG90 from a dedicated 5V 1A+ supply, and confirm all grounds are connected together.
-2. **Servo Vibrates or Stalls at Extremes:**
-   - *Cause*: SG90 physical gear stops hit at 0° or 180°.
-   - *Fix*: The firmware defaults to safe angles between $15^\circ$ and $165^\circ$. Do not force SG90 past its physical limits.
-3. **HC-SR04 Always Returns TIMEOUT:**
-   - Check that HC-SR04 VCC is connected to +5V (it requires 5V to reliably trigger ultrasonic transducers).
-   - Verify that the voltage divider is connected correctly to D6 (GPIO12).
-4. **Serial Port Permission Denied:**
-   - Ensure the PlatformIO serial monitor or other terminal programs are closed before running `python pc_radar.py`.
+- Integrate additional sensors for improved detection.
+- Add wireless monitoring capabilities.
+- Develop a mobile monitoring application.
+- Implement object classification.
+- Improve detection accuracy and scanning performance.
+- Add notifications for detected security threats.
+
+## 👨‍💻 Developer
+
+**Nishal VC**
+
+B.Tech Computer Science and Engineering Student
+
+Interested in Embedded Systems, Cybersecurity, Networking and Software Development.
+
+## 📄 License
+
+This project is available under the MIT License.
