@@ -18,9 +18,9 @@
 //   D5 -> GPIO14 (HC-SR04 TRIG)
 //   D6 -> GPIO12 (HC-SR04 ECHO via 5V->3.3V voltage divider)
 //   D7 -> GPIO13 (SG90 Servo Signal)
-constexpr uint8_t PIN_TRIG   = 14; // D5 / GPIO14
-constexpr uint8_t PIN_ECHO   = 12; // D6 / GPIO12
-constexpr uint8_t PIN_SERVO  = 13; // D7 / GPIO13
+constexpr uint8_t PIN_TRIG  = 14;  // D5
+constexpr uint8_t PIN_ECHO  = 12;  // D6
+constexpr uint8_t PIN_SERVO = 13;  // D7
 
 // --- Operational & Safety Constants ---
 // Configurable sweep bounds (default 15° to 165° protects SG90 gear stops from stalling)
@@ -255,8 +255,8 @@ void setup() {
 
     Serial.println();
     Serial.println(F("=================================================="));
-    Serial.println(F("SYS:BOOT,ESP8266 Ultrasonic Radar Security System (Median Filter v2.0)"));
-    Serial.println(F("SYS:PIN_TRIG=GPIO14(D5),PIN_ECHO=GPIO12(D6),PIN_SERVO=GPIO13(D7)"));
+    Serial.println(F("SYS:BOOT,ESP8266 Ultrasonic Radar Security System"));
+    Serial.println(F("SYS:PIN_TRIG=D5(GPIO14),PIN_ECHO=D6(GPIO12),PIN_SERVO=D7(GPIO13)"));
     Serial.println(F("SYS:BAUD=115200,SWEEP=[15..165] deg,SAMPLES=5_MEDIAN"));
     Serial.println(F("=================================================="));
 
