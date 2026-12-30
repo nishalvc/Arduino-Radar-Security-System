@@ -1,37 +1,39 @@
 # Arduino-Based Radar Security Detection System 🚨
 
-A real-time ultrasonic radar security detection system developed using an ESP8266 D1-compatible microcontroller, HC-SR04 ultrasonic sensor and SG90 servo motor. The system performs automated scanning, measures object distances and displays detected objects through a Python-based radar monitoring interface.
+A real-time ultrasonic radar security detection system developed using an ESP8266 D1-compatible microcontroller, HC-SR04 ultrasonic sensor, and SG90 servo motor.
+
+The system performs automated scanning, measures object distances, and displays detected objects through a Python-based radar monitoring interface.
 
 ## 📌 Project Overview
 
 The Radar Security Detection System is an embedded systems project designed to detect nearby objects and monitor their positions using ultrasonic sensing technology.
 
-A servo motor rotates the ultrasonic sensor across a defined scanning range. Distance measurements are transmitted to a computer through serial communication, where Python and Matplotlib visualize the detected objects in a real-time radar interface.
+A servo motor rotates the ultrasonic sensor across a defined scanning range. Distance measurements are transmitted to a computer through serial communication, where Python and Matplotlib visualize detected objects through a radar interface.
 
 ## 📸 Project Demonstration
 
 ### Hardware Setup
 
-![Hardware Setup](Images/hardware_setup.png)
+![Hardware Setup](images/hardware_setup.jpeg)
 
 ### Radar Monitoring Interface
 
-![Radar Display](Images/radar_display.png)
+![Radar Display](images/radar_display.png)
 
 *Note: The displayed radar screenshot demonstrates the software's simulated mode.*
 
 ## 🔌 Circuit Diagram
 
-The following diagram illustrates the hardware connections between the Arduino Uno, HC-SR04 ultrasonic sensor and SG90 servo motor.
+The following diagram illustrates the hardware connections between the ESP8266 D1-compatible board, HC-SR04 ultrasonic sensor, and SG90 servo motor.
 
-![Arduino Radar Circuit Diagram](Images/circuit_diagram.png)
+![Radar Circuit Diagram](images/circuit_diagram.png)
 
 ## 🎯 Project Objectives
 
 - Develop an automated radar scanning system.
 - Detect nearby objects using ultrasonic technology.
 - Measure distances between the sensor and detected objects.
-- Visualize object positions using a real-time radar interface.
+- Visualize object positions using a radar interface.
 - Generate visual security alerts when objects enter a configurable detection threshold.
 - Integrate embedded programming with Python-based monitoring.
 
@@ -42,11 +44,11 @@ The following diagram illustrates the hardware connections between the Arduino U
 | ESP8266 D1-compatible board | Main controller |
 | HC-SR04 Ultrasonic Sensor | Object detection and distance measurement |
 | SG90 Servo Motor | Automated sensor rotation |
-| Resistors (1kΩ and 2kΩ) | Voltage divider for ECHO signal |
-| External 5V power supply | Servo power |
+| 1kΩ and 2kΩ resistors | ECHO signal voltage divider |
+| External regulated 5V supply | Servo power |
 | Jumper wires | Hardware connections |
 
-## 💻 Software & Technologies
+## 💻 Software and Technologies
 
 - Embedded C++
 - Arduino Framework
@@ -59,7 +61,7 @@ The following diagram illustrates the hardware connections between the Arduino U
 
 ## 🏗️ System Architecture
 
-The system operates through three main stages:
+The system operates through three main stages.
 
 **1. Object Detection**
 
@@ -67,9 +69,9 @@ The HC-SR04 ultrasonic sensor sends ultrasonic waves and measures the returning 
 
 **2. Automated Scanning**
 
-The SG90 servo motor rotates the sensor between 15° and 165°, allowing the system to scan its surroundings.
+The SG90 servo motor rotates the sensor between 15° and 165°, allowing the system to scan its surroundings across a 150° range.
 
-**3. Real-Time Visualization**
+**3. Radar Visualization**
 
 The ESP8266 transmits angle and distance information through serial communication. A Python application receives the data and displays detected objects on a semicircular radar interface.
 
@@ -77,42 +79,43 @@ The ESP8266 transmits angle and distance information through serial communicatio
 
 | Component | Pin | ESP8266 D1 Pin |
 |---|---|---|
-| HC-SR04 | TRIG | D5 |
-| HC-SR04 | ECHO | D6 (through voltage divider) |
+| HC-SR04 | TRIG | D5 (GPIO14) |
+| HC-SR04 | ECHO | D6 (GPIO12, through voltage divider) |
 | HC-SR04 | VCC | 5V |
 | HC-SR04 | GND | GND |
-| SG90 | Signal | D7 |
+| SG90 | Signal | D7 (GPIO13) |
 | SG90 | VCC | External 5V |
 | SG90 | GND | Common GND |
 
 **Hardware Safety:**
+
 - Never connect the HC-SR04 5V ECHO output directly to an ESP8266 GPIO.
-- Use the 1kΩ and 2kΩ voltage divider.
+- Use the 1kΩ and 2kΩ resistor voltage divider.
 - Power the servo using a suitable external regulated 5V supply.
-- Connect all grounds together.
+- Connect the power supply ground and ESP8266 ground together.
 
 See [WIRING.md](WIRING.md) for detailed wiring information.
 
 ## 📡 Key Features
 
-- Automated 180-degree scanning range (15°–165°).
+- Automated 150° scanning range (15°–165°).
 - Ultrasonic distance measurement.
 - Multiple-sample median filtering to reduce measurement noise.
-- Real-time radar visualization.
-- Adjustable security detection threshold.
+- Radar visualization.
+- Configurable security detection threshold.
 - Visual intrusion alerts.
 - Serial communication between hardware and computer.
 - Simulated demonstration mode.
 - Automated software tests.
 
-## 🛠️ Installation & Setup
+## 🛠️ Installation and Setup
 
 ### Requirements
 
 - Python 3.8 or above.
 - Visual Studio Code.
 - PlatformIO extension.
-- Compatible ESP8266 D1 board.
+- Compatible ESP8266 D1 Mini board.
 - Required hardware components.
 
 ### 1. Clone the Repository
@@ -135,7 +138,7 @@ pip install -r requirements.txt
 
 Open the project using PlatformIO and upload the firmware to the ESP8266 D1-compatible board.
 
-The default PlatformIO environment is `d1_mini`. Select the appropriate environment if your board is a different supported revision.
+The default PlatformIO environment is `d1_mini`.
 
 ### 5. Run the Radar Monitoring Application
 
@@ -178,8 +181,4 @@ python test_demo_run.py
 
 B.Tech Computer Science and Engineering Student
 
-Interested in Embedded Systems, Cybersecurity, Networking and Software Development.
-
-## 📄 License
-
-This project is available under the MIT License.
+Interested in Embedded Systems, Cybersecurity, Networking, and Software Development.
